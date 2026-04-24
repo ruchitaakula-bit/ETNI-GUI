@@ -1,0 +1,30 @@
+plugins {
+    id 'groovy'
+}
+
+group = 'com.etni.gui'
+version = '0.1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    gebVersion = '8.0.1'
+    groovyVersion = '4.0.30'
+    spockVersion = '2.3-groovy-4.0'
+    seleniumVersion = '4.41.0'
+    webDriverManagerVersion = '6.3.4'
+}
+
+dependencies {
+    testImplementation "org.apache.groovy:groovy:${groovyVersion}"
+    testImplementation "org.spockframework:spock-core:${spockVersion}"
+    testImplementation "org.apache.groovy.geb:geb-spock:${gebVersion}"
+    testImplementation "org.seleniumhq.selenium:selenium-java:${seleniumVersion}"
+    testImplementation "io.github.bonigarcia:webdrivermanager:${webDriverManagerVersion}"
+}
+
+test {
+    useJUnitPlatform()
+}
